@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Sustentável</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#2e7d32;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#1b5e20;
+    padding:15px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.banner{
+    background:linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.banner h1{
+    font-size:3rem;
+}
+
+.banner p{
+    margin-top:15px;
+    font-size:1.2rem;
+}
+
+section{
+    padding:40px;
+}
+
+.titulo{
+    text-align:center;
+    color:#2e7d32;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.formulario{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+#ideiasUsuarios{
+    margin-top:40px;
+}
+
+footer{
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:768px){
+    nav ul{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .banner h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 Agro Sustentável</h1>
+    <p>Espaço de exposição de ideias para uma agricultura mais sustentável</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#ideias">Ideias</a></li>
+        <li><a href="#compartilhar">Compartilhar</a></li>
+    </ul>
+</nav>
+
+<section class="banner">
+    <h1>Sustentabilidade no Campo</h1>
+    <p>Compartilhe práticas que preservam o meio ambiente e fortalecem a produção agrícola.</p>
+</section>
+
+<section id="sobre">
+    <h2 class="titulo">Boas Práticas Sustentáveis</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🌧️ Captação de Água da Chuva</h3>
+            <p>Reduz o consumo de água potável e auxilia na irrigação das culturas.</p>
+        </div>
+
+        <div class="card">
+            <h3>♻️ Compostagem</h3>
+            <p>Transforma resíduos orgânicos em adubo natural para as plantações.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌳 Sistemas Agroflorestais</h3>
+            <p>Integra árvores e culturas agrícolas promovendo equilíbrio ambiental.</p>
+        </div>
+    </div>
+</section>
+
+<section id="compartilhar">
+    <h2 class="titulo">Compartilhe Sua Ideia</h2>
+
+    <div class="formulario">
+
+        <input type="text" id="nome" placeholder="Nome do produtor">
+
+        <input type="text" id="projeto" placeholder="Título da prática sustentável">
+
+        <textarea id="descricao" rows="5"
+        placeholder="Descreva sua ideia ou prática sustentável"></textarea>
+
+        <button onclick="adicionarIdeia()">
+            Publicar Ideia
+        </button>
+    </div>
+
+    <div id="ideiasUsuarios" class="cards"></div>
+</section>
+
+<footer>
+    <p>© 2026 Agro Sustentável | Educação Ambiental e Produção Rural</p>
+</footer>
+
+<script>
+
+function adicionarIdeia(){
+
+    let nome = document.getElementById("nome").value;
+    let projeto = document.getElementById("projeto").value;
+    let descricao = document.getElementById("descricao").value;
+
+    if(nome === "" || projeto === "" || descricao === ""){
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    let container =
+    document.getElementById("ideiasUsuarios");
+
+    let card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+        <h3>${projeto}</h3>
+        <p><strong>Produtor:</strong> ${nome}</p>
+        <p>${descricao}</p>
+    `;
+
+    container.appendChild(card);
+
+    document.getElementById("nome").value = "";
+    document.getElementById("projeto").value = "";
+    document.getElementById("descricao").value = "";
+
+    alert("Ideia publicada com sucesso!");
+}
+
+</script>
+
+</body>
+</html>
